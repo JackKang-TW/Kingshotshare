@@ -70,6 +70,13 @@
       .filter(function (s) { return x.seasons.indexOf(s[0]) >= 0; })
       .map(function (s) { return s[1]; }).join("・");
     b.append(
+      (function () {
+        var im = document.createElement("img");
+        im.className = "pic"; im.loading = "lazy"; im.alt = ""; im.referrerPolicy = "no-referrer";
+        im.src = "https://cdn.kingshotmastery.com/images/tools/fishing-handbook/" + x.slug + ".webp";
+        im.onerror = function () { im.remove(); };
+        return im;
+      })(),
       el("span", "check", on ? "✓" : ""),
       el("span", "stars", "★".repeat(x.star) + " " + RARITY[x.star]),
       el("strong", "", x.name_zh),

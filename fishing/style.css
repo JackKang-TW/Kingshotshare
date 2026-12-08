@@ -32,3 +32,5 @@ main { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr
 td { padding: 2px 14px 2px 0; }
 td[class] { color: var(--c); }
 footer { border-top: 1px solid #31445a; margin-top: 20px; padding-top: 8px; font-size: .85rem; }
+
+.card .pic{display:block;width:72px;height:72px;object-fit:contain;margin:0 auto 6px}
