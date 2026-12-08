@@ -7,7 +7,8 @@
   var RARITY = { 1: "普通", 2: "優秀", 3: "稀有", 4: "史詩", 5: "傳說" };
 
   var logged = load();
-  var state = { cat: "Catches", seasons: new Set(), stars: new Set(), q: "", sort: "default", hide: false };
+  var state = { cat: "Catches", seasons: new Set(), stars: new Set(), q: "", sort: "default", view: "all" };
+  var THEME_KEY = "ks-fishing-zh:theme";
 
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, text) {
@@ -21,17 +22,10 @@
   }
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(Array.from(logged))); }
-    catch (e) { alert("無法儲存進度（瀏覽器可能封鎖了本機儲存）"); }
+    catch (e) { alert("無法儲存標註（瀏覽器可能封鎖了本機儲存）"); }
   }
 
-  function renderProgress() {
-    var done = DATA.filter(function (x) { return logged.has(x.id); }).length;
-    var pct = DATA.length ? Math.floor(done / DATA.length * 100) : 0;
-    $("done").textContent = done;
-    $("all").textContent = DATA.length;
-    $("pct").textContent = pct + "%";
-    $("barfill").style.width = pct + "%";
-
+  function renderTabs() {
     $("tabs").replaceChildren.apply($("tabs"), CATS.map(function (c) {
       var items = DATA.filter(function (x) { return x.category === c[0]; });
       var n = items.filter(function (x) { return logged.has(x.id); }).length;
@@ -50,7 +44,7 @@
         (!q || x.name_zh.toLowerCase().includes(q) || x.name.toLowerCase().includes(q)) &&
         (!state.seasons.size || x.seasons.some(function (s) { return state.seasons.has(s); })) &&
         (!state.stars.size || state.stars.has(x.star)) &&
-        (!state.hide || !logged.has(x.id));
+        (state.view === "all" || logged.has(x.id) === (state.view === "done"));
     });
     var by = {
       default: function () { return 0; },
@@ -92,12 +86,14 @@
   }
 
   function render() {
-    renderProgress();
+    renderTabs();
     var items = visible();
     var total = DATA.filter(function (x) { return x.category === state.cat; }).length;
     $("count").textContent = "顯示 " + items.length + " / " + total + " 筆";
+    $("reset").disabled = !state.q && state.sort === "default" && state.view === "all" &&
+      !state.seasons.size && !state.stars.size;
     var list = $("list");
-    list.replaceChildren.apply(list, items.length ? items.map(card) : [el("p", "muted", "沒有符合條件的項目。")]);
+    list.replaceChildren.apply(list, items.length ? items.map(card) : [el("p", "muted", state.view === "done" ? "沒有符合條件的已標註項目。" : state.view === "todo" ? "沒有符合條件的未標註項目。" : "沒有符合條件的項目。")]);
   }
 
   function chips(host, options, set) {
@@ -119,28 +115,38 @@
   chips("rarities", [1, 2, 3, 4, 5].map(function (n) { return [n, "★" + n + " " + RARITY[n]]; }), state.stars);
   $("q").oninput = function (e) { state.q = e.target.value; render(); };
   $("sort").onchange = function (e) { state.sort = e.target.value; render(); };
-  $("hide").onchange = function (e) { state.hide = e.target.checked; render(); };
+  var viewButtons = document.querySelectorAll("#view button");
+  function setView(v) {
+    state.view = v;
+    viewButtons.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.view === v); });
+  }
+  viewButtons.forEach(function (b) {
+    b.onclick = function () { setView(b.dataset.view); render(); };
+  });
   $("reset").onclick = function () {
     state.seasons.clear(); state.stars.clear();
-    state.q = ""; state.sort = "default"; state.hide = false;
-    $("q").value = ""; $("sort").value = "default"; $("hide").checked = false;
+    state.q = ""; state.sort = "default";
+    $("q").value = ""; $("sort").value = "default";
+    setView("all");
     document.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
     render();
   };
-  $("export").onclick = function () {
-    prompt("複製這串文字備份進度：", JSON.stringify(Array.from(logged)));
+
+  // The initial theme is set by the inline script in index.html.
+  var root = document.documentElement;
+  function setTheme(t) {
+    root.dataset.theme = t;
+    $("theme").textContent = t === "dark" ? "☀️ 淺色" : "🌙 深色";
+  }
+  setTheme(root.dataset.theme);
+  $("theme").onclick = function () {
+    setTheme(root.dataset.theme === "dark" ? "light" : "dark");
+    try { localStorage.setItem(THEME_KEY, root.dataset.theme); } catch (e) {}
   };
-  $("import").onclick = function () {
-    var text = prompt("貼上先前匯出的文字（會覆蓋目前進度）：");
-    if (!text) return;
-    try {
-      var ids = JSON.parse(text);
-      if (!Array.isArray(ids)) throw new Error("not a list");
-      var known = new Set(DATA.map(function (x) { return x.id; }));
-      logged = new Set(ids.filter(function (i) { return known.has(i); }));
-      save();
-      render();
-    } catch (e) { alert("格式不正確，未匯入。"); }
-  };
+  matchMedia("(prefers-color-scheme: light)").addEventListener("change", function (e) {
+    var saved = null;
+    try { saved = localStorage.getItem(THEME_KEY); } catch (err) {}
+    if (!saved) setTheme(e.matches ? "light" : "dark");
+  });
   render();
 })();

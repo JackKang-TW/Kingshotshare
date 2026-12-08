@@ -5,13 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Kingshot 釣魚圖鑑（繁中私人版）</title>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="icon" href="data:,">
+<script>
+  (function () {
+    var t;
+    try { t = localStorage.getItem("ks-fishing-zh:theme"); } catch (e) {}
+    if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <header>
   <h1>Kingshot 釣魚圖鑑</h1>
-  <p class="total"><b id="pct">0%</b>　已登錄 <span id="done">0</span> / <span id="all">0</span></p>
-  <div class="bar"><i id="barfill"></i></div>
+  <button id="theme" type="button"></button>
 </header>
 
 <nav id="tabs"></nav>
@@ -29,7 +37,11 @@
         <option value="depth">深度深→淺</option>
       </select>
     </label>
-    <label><input type="checkbox" id="hide"> 只看未登錄</label>
+    <div id="view" class="seg" role="group" aria-label="標註狀態">
+      <button type="button" data-view="all" aria-pressed="true">全部</button>
+      <button type="button" data-view="todo" aria-pressed="false">只看未標註</button>
+      <button type="button" data-view="done" aria-pressed="false">只看已標註</button>
+    </div>
     <button id="reset" type="button">清除篩選</button>
   </div>
   <p id="count" class="muted"></p>
@@ -50,17 +62,13 @@
 
   <h2>使用方式</h2>
   <ul>
-    <li>上方分頁切換類別，數字是「已登錄／總數」。</li>
+    <li>上方分頁切換類別，數字是「已標註／總數」。</li>
     <li>季節、稀有度可複選，搭配使用就能看出這一季釣得到哪些高分目標。</li>
-    <li>點一下卡片即登錄，再點一次取消。</li>
-    <li>進度只存在這台裝置的這個瀏覽器；清除瀏覽資料會歸零。換裝置可用下方匯出／匯入。</li>
+    <li>點一下卡片即標註，再點一次取消。</li>
+    <li>進度只存在這台裝置的這個瀏覽器；清除瀏覽資料會歸零。</li>
     <li>海草圖鑑需達成遊戲內條件才會解鎖；收齊可得永久聊天外觀「Abyssal Time」與部隊生命 +1.5%。</li>
     <li>中文名稱多為自行翻譯，和遊戲內不同時請以下方英文名對照。</li>
   </ul>
-  <p>
-    <button id="export" type="button">匯出進度</button>
-    <button id="import" type="button">匯入進度</button>
-  </p>
 </section>
 
 <footer>
@@ -68,7 +76,7 @@
   <p><small>僅供私人用途使用，非官方、非商業；遊戲內容與圖片版權屬原遊戲公司所有，圖片由 Kingshot Mastery 提供。</small></p>
 </footer>
 
-<script src="data.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="data.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
