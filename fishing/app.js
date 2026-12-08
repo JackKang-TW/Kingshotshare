@@ -73,7 +73,7 @@
       (function () {
         var im = document.createElement("img");
         im.className = "pic"; im.loading = "lazy"; im.alt = ""; im.referrerPolicy = "no-referrer";
-        im.src = "https://cdn.kingshotmastery.com/images/tools/fishing-handbook/" + x.slug + ".webp";
+        im.src = "img/" + x.slug + ".webp";
         im.onerror = function () { im.remove(); };
         return im;
       })(),
