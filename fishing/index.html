@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kingshot 釣魚圖鑑（繁中私人版）</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Kingshot 釣魚圖鑑</h1>
+  <p class="total"><b id="pct">0%</b>　已登錄 <span id="done">0</span> / <span id="all">0</span></p>
+  <div class="bar"><i id="barfill"></i></div>
+</header>
+
+<nav id="tabs"></nav>
+
+<section class="controls">
+  <input id="q" type="search" placeholder="搜尋名稱（中文／English）" autocomplete="off">
+  <div class="row"><span>季節</span><div id="seasons" class="chips"></div></div>
+  <div class="row"><span>稀有度</span><div id="rarities" class="chips"></div></div>
+  <div class="row">
+    <label>排序
+      <select id="sort">
+        <option value="default">圖鑑順序</option>
+        <option value="rarity">稀有度高→低</option>
+        <option value="points">積分高→低</option>
+        <option value="depth">深度深→淺</option>
+      </select>
+    </label>
+    <label><input type="checkbox" id="hide"> 只看未登錄</label>
+    <button id="reset" type="button">清除篩選</button>
+  </div>
+  <p id="count" class="muted"></p>
+</section>
+
+<main id="list"></main>
+
+<section class="info">
+  <h2>積分表</h2>
+  <table>
+    <tr><td class="r1">★</td><td>普通</td><td>10 分</td></tr>
+    <tr><td class="r2">★★</td><td>優秀</td><td>20 分</td></tr>
+    <tr><td class="r3">★★★</td><td>稀有</td><td>40 分</td></tr>
+    <tr><td class="r4">★★★★</td><td>史詩</td><td>70 分</td></tr>
+    <tr><td class="r5">★★★★★</td><td>傳說</td><td>150 分</td></tr>
+  </table>
+  <p class="muted">漁獲、紀念品、海草依稀有度計大會積分，售價與積分相同。人魚與海洋寶箱來源未列積分，只顯示售價。</p>
+
+  <h2>使用方式</h2>
+  <ul>
+    <li>上方分頁切換類別，數字是「已登錄／總數」。</li>
+    <li>季節、稀有度可複選，搭配使用就能看出這一季釣得到哪些高分目標。</li>
+    <li>點一下卡片即登錄，再點一次取消。</li>
+    <li>進度只存在這台裝置的這個瀏覽器；清除瀏覽資料會歸零。換裝置可用下方匯出／匯入。</li>
+    <li>海草圖鑑需達成遊戲內條件才會解鎖；收齊可得永久聊天外觀「Abyssal Time」與部隊生命 +1.5%。</li>
+    <li>中文名稱多為自行翻譯，和遊戲內不同時請以下方英文名對照。</li>
+  </ul>
+  <p>
+    <button id="export" type="button">匯出進度</button>
+    <button id="import" type="button">匯入進度</button>
+  </p>
+</section>
+
+<footer>
+  <p>資料來源：Kingshot Mastery — <a href="https://kingshotmastery.com/tools/fishing-handbook" rel="noreferrer" target="_blank">https://kingshotmastery.com/tools/fishing-handbook</a></p>
+  <p><small>僅供私人用途使用，非官方、非商業；遊戲內容版權屬原遊戲公司所有。</small></p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
